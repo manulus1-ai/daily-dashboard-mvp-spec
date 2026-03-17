@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MVP-Produktspezifikation – Daily Dashboard</title>
+  <style>
+    :root { --bg:#0f1115; --card:#151922; --text:#e6e7eb; --muted:#a7adbb; --accent:#7aa2f7; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    header { padding:40px 20px 10px; text-align:center; }
+    header h1 { margin:0 0 6px; font-size:28px; }
+    header p { margin:0; color:var(--muted); }
+    main { max-width:900px; margin:0 auto; padding:20px; }
+    section { background:var(--card); padding:20px; border-radius:14px; margin:16px 0; }
+    h2 { margin:0 0 10px; font-size:20px; border-bottom:1px solid #222836; padding-bottom:6px; }
+    h3 { margin:14px 0 6px; font-size:16px; color:var(--accent); }
+    ul { margin:8px 0 0 20px; }
+    .muted { color:var(--muted); }
+    .pill { display:inline-block; padding:2px 8px; border:1px solid #2a3040; border-radius:999px; font-size:12px; color:var(--muted); }
+    code { background:#101521; padding:2px 6px; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MVP-Produktspezifikation: Daily Dashboard</h1>
+    <p>Interne Spezifikation – fokussiert, umsetzbar, ohne Marketing</p>
+  </header>
+  <main>
+
+    <section>
+      <h2>1. Produktübersicht</h2>
+      <p>Ein minimalistisches Dashboard für Einzelpersonen, das alle heutigen Aufgaben und Gewohnheiten in <strong>einer</strong> täglichen Liste bündelt. Items können direkt erledigt oder – bei reflektierenden Items – im Dashboard ausgefüllt werden.</p>
+    </section>
+
+    <section>
+      <h2>2. Problem und Ziel des Produkts</h2>
+      <p><strong>Problem:</strong> Tägliche Aufgaben und Gewohnheiten werden vergessen oder verlaufen, wenn sie in getrennten Systemen oder Listen liegen.</p>
+      <p><strong>Ziel:</strong> Eine klare, ruhige Tagesliste, die alles Wichtige sichtbar macht und das Erledigen bzw. Reflektieren im Dashboard ermöglicht.</p>
+    </section>
+
+    <section>
+      <h2>3. Zielgruppe</h2>
+      <ul>
+        <li>Einzelpersonen allgemein</li>
+        <li>Nutzer, die tägliche Gewohnheiten und Aufgaben zuverlässig sehen und abschließen wollen</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Produktprinzipien</h2>
+      <ul>
+        <li><strong>Single Daily List:</strong> Eine Liste als einzige Wahrheit des Tages</li>
+        <li><strong>Gleichgewicht:</strong> Gewohnheiten und Aufgaben sind visuell gleich</li>
+        <li><strong>Ruhig &amp; klar:</strong> Keine Ablenkung, keine Gamification</li>
+        <li><strong>Bewusstes Abschließen:</strong> Täglicher Review statt Auto-Verschleppung</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Kern-User-Experience</h2>
+      <ul>
+        <li>Beim Öffnen: eine Liste mit allem, was heute zählt</li>
+        <li>Items sind gleichwertig, unabhängig von Habit/Task-Logik</li>
+        <li>Ein Klick für simple Tasks, Inline-Input für reflexive Items</li>
+        <li>Am Tagesende: kurzer Review, keine automatischen Verschiebungen</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Hauptscreen / Today Screen</h2>
+      <h3>Layout</h3>
+      <ul>
+        <li>Header: Datum (z. B. „Di, 17.03.“)</li>
+        <li>Zentrale Liste: alle heutigen Items (ohne Trennung)</li>
+        <li>Floating „+“-Button zum Erstellen neuer Items</li>
+        <li>Am Ende: Einstieg in „Daily Review“ (nur wenn offene Items existieren)</li>
+      </ul>
+      <h3>Item-Zeile</h3>
+      <ul>
+        <li>Checkbox / Done-Button</li>
+        <li>Titel des Items</li>
+        <li>Optionaler Inline-Input bei Items mit Eingabe (z. B. Journal)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>7. Item-Arten und interne Logik</h2>
+      <p>Für den Nutzer ist alles ein Item. Intern unterscheiden sich Items nach Ursprung:</p>
+      <ul>
+        <li><strong>Habit-Template:</strong> Wiederkehrendes Muster (z. B. „Gym“ 4x/Woche)</li>
+        <li><strong>Task-Template:</strong> Einmalige Aufgabe (z. B. „Call vorbereiten“)</li>
+        <li><strong>Daily Instance:</strong> Konkretes Item für den Tag (aus Template oder manuell)</li>
+      </ul>
+      <p><span class="pill">Annahme</span> Wiederkehrende Regeln werden im MVP als einfache Wiederholung (täglich oder X-mal/Woche) umgesetzt.</p>
+    </section>
+
+    <section>
+      <h2>8. Erstellung neuer Items</h2>
+      <ul>
+        <li>„+“-Button öffnet minimalistisches Formular</li>
+        <li>Felder: Titel (Pflicht), Wiederholung (optional), Typ „Input nötig?“ (optional)</li>
+        <li>Speichern erzeugt entweder ein einmaliges Item oder ein Habit-Template</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>9. Erledigungslogik</h2>
+      <ul>
+        <li>Simple Items: Klick auf Checkbox = erledigt</li>
+        <li>Items mit Input: Klick öffnet Inline-Textfeld; Speichern markiert als erledigt</li>
+        <li>Erledigte Items bleiben sichtbar (mit Status), bis Tageswechsel erfolgt</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>10. Daily Review Flow</h2>
+      <p>Am Ende des Tages muss der Nutzer offene Items aktiv entscheiden:</p>
+      <ul>
+        <li><strong>Verschieben auf morgen</strong></li>
+        <li><strong>Löschen</strong></li>
+        <li><strong>Als irrelevant markieren</strong></li>
+      </ul>
+      <p>Review wird angeboten, wenn offene Items existieren und der Tag endet oder der Nutzer ihn manuell startet.</p>
+    </section>
+
+    <section>
+      <h2>11. Tageswechsel / Tageslogik</h2>
+      <ul>
+        <li>Tageswechsel um 00:00 Uhr</li>
+        <li>Neue Daily Instances aus Habit-Templates erzeugen</li>
+        <li>Verschobene Items erscheinen in neuer Tagesliste</li>
+        <li>Offene Items ohne Review bleiben offen, werden aber nicht automatisch verschoben</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>12. Nicht-Ziele des MVP</h2>
+      <ul>
+        <li>Keine Statistiken, Streaks, Gamification</li>
+        <li>Keine Notifications oder Reminder</li>
+        <li>Keine Kategorien, Prioritäten oder Kalenderansichten</li>
+        <li>Kein komplexes Onboarding oder Templates</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>13. Funktionale Anforderungen</h2>
+      <ul>
+        <li>Tägliche Liste generieren (habits + tasks + verschobene items)</li>
+        <li>Items erstellen (einmalig oder wiederkehrend)</li>
+        <li>Items erledigen (click) oder mit Input abschließen</li>
+        <li>Daily Review mit den drei Optionen</li>
+        <li>Persistente Speicherung von Items, Templates, Instanzen</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>14. Nicht-funktionale Anforderungen</h2>
+      <ul>
+        <li>Sehr reduzierte, schnelle UI (Ladezeit &lt; 1s bei Standard-DB)</li>
+        <li>Offline-fähig für MVP möglich (lokale Speicherung reicht)</li>
+        <li>Keine Tracking- oder Analytics-Skripte</li>
+      </ul>
+      <p><span class="pill">Annahme</span> MVP kann lokal (z. B. LocalStorage) oder serverlos bereitgestellt werden.</p>
+    </section>
+
+    <section>
+      <h2>15. Datenmodell auf High-Level</h2>
+      <ul>
+        <li><strong>ItemTemplate</strong>: id, title, recurrence, requiresInput (bool)</li>
+        <li><strong>DailyInstance</strong>: id, date, templateId?, title, status (open/done/irrelevant), inputContent?</li>
+        <li><strong>CompletionState</strong>: instanceId, completedAt?, inputContent?</li>
+      </ul>
+      <p>Beispiel-Objekte:</p>
+      <ul>
+        <li>Template: <code>{id:1, title:"Gym", recurrence:"4x/week", requiresInput:false}</code></li>
+        <li>Instance: <code>{id:101, date:"2026-03-17", templateId:1, title:"Gym", status:"open"}</code></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>16. Zentrale User Flows</h2>
+      <h3>Flow A: Tagesstart</h3>
+      <ul>
+        <li>App öffnen → Today Screen zeigt Liste</li>
+        <li>Nutzer erledigt 1–2 Items direkt</li>
+      </ul>
+      <h3>Flow B: Journal-Eintrag</h3>
+      <ul>
+        <li>Klick auf „Journal“ → Inline-Textfeld</li>
+        <li>2 Sätze schreiben → Speichern → Item erledigt</li>
+      </ul>
+      <h3>Flow C: Daily Review</h3>
+      <ul>
+        <li>Review starten → offene Items werden einzeln präsentiert</li>
+        <li>Nutzer wählt: verschieben / löschen / irrelevant</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>17. Offene Produktentscheidungen / spätere Erweiterungen</h2>
+      <ul>
+        <li>Erweiterte Wiederholungsregeln (z. B. Mo/Mi/Fr)</li>
+        <li>Optionaler Sync über Geräte</li>
+        <li>Mehr Input-Typen (z. B. Zahlen, Checklisten)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>18. MVP-Abgrenzung</h2>
+      <p>Der MVP umfasst ausschließlich: tägliche Liste, manuelle Item-Erstellung, simple Wiederholungen, Inline-Input, Daily Review und Tageswechsel.</p>
+      <p class="muted">Alles Weitere (Analytics, Streaks, Prioritäten, Notifications) bleibt explizit außerhalb des MVP.</p>
+    </section>
+
+    <section>
+      <h2>Optionale Edge Cases</h2>
+      <ul>
+        <li>Mehrere Tage in Folge ohne Review: offene Items bleiben offen, aber nicht auto-verschoben</li>
+        <li>Habit überschneidet sich mit manuellem Item gleichen Titels → beide erscheinen separat</li>
+        <li>Input-Item ohne Eingabe speichern → verhindert, zeigt Validierungsfehler</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Beispiel: Tagesablauf eines Nutzers</h2>
+      <ul>
+        <li>Morgens öffnet Nutzer das Dashboard → sieht „Gym“, „Journal“, „Plan für morgen“</li>
+        <li>Journal wird direkt im Dashboard geschrieben</li>
+        <li>Gym wird abgehakt</li>
+        <li>Abends Review: offenes Item „Plan für morgen“ → Nutzer schreibt Input und schließt ab</li>
+      </ul>
+    </section>
+
+  </main>
+</body>
+</html>
